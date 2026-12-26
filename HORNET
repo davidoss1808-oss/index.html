@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HORNET</title>
+<style>
+body {
+  background: #050505;
+  color: white;
+  font-family: monospace;
+  text-align: center;
+  padding: 100px 20px;
+}
+h1 {
+  color: #39ff14;
+  letter-spacing: 12px;
+}
+input {
+  background: #111;
+  border: 1px solid #39ff14;
+  color: white;
+  padding: 15px;
+  margin: 15px;
+  width: 230px;
+  text-align: center;
+}
+button {
+  background: #39ff14;
+  border: none;
+  padding: 13px 30px;
+  font-weight: bold;
+}
+#error { color: red; }
+#qr { display: none; margin-top: 30px; }
+img { width: 200px; }
+</style>
+</head>
+<body>
+
+<h1>HORNET</h1>
+<p>ENTER THE PASSWORD</p>
+
+<input id="password" placeholder="PASSWORD">
+<br>
+<button onclick="check()">SUBMIT</button>
+
+<p id="error"></p>
+
+<div id="qr">
+<h2>ACCESS GRANTED</h2>
+<img src="qr.png">
+</div>
+
+<script>
+function check() {
+  if(document.getElementById("password").value === "8109") {
+    document.getElementById("qr").style.display = "block";
+    document.getElementById("error").innerText = "";
+  } else {
+    document.getElementById("error").innerText = "ACCESS DENIED";
+    document.getElementById("qr").style.display = "none";
+  }
+}
+</script>
+
+</body>
+</html>
